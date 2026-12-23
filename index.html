@@ -1,0 +1,90 @@
+<!doctype html><html lang="en" data-mechanism="vortex"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LapLab. Make slow languages fast, on evidence.</title>
+<meta name="description" content="A benchmark lab for slow language optimisation. Run the snail shape against your optimised shape on the same data, in your browser.">
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mechanism.css">
+<link rel="stylesheet" href="audit-fix.css"></head><body>
+<header><a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 13l4.5-4.5"/><circle cx="12" cy="13" r="1.6"/></svg></span>LapLab</a>
+<button id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
+<nav id="menu" aria-hidden="true">
+<a href="#lab">The lab <i>→</i></a><a href="#tracks">Four tracks <i>→</i></a><a href="#proof">Proof <i>→</i></a><a href="#window">Race window <i>→</i></a>
+<p>Prep prototype. Not an entry, not official timing.</p></nav>
+
+<main id="top">
+<section class="hero"><div class="heroCopy">
+<p class="eyebrow">Speed Demon II prep · $2,000 cash · 29 Jan to 1 Feb 2027</p>
+<h1>Slow language.<br><em>Fast lap.</em><br>Same data.</h1>
+<p class="lead">LapLab races the naive shape of a program against your optimised shape on identical synthetic data, timed live in this browser. Pick a track, pick a language, switch on one idea at a time, and watch what actually moves.</p>
+<div class="cta"><a class="btn" href="#lab">Run a lap</a><a class="btn ghost" href="#proof">See what is real</a></div>
+<ul class="facts"><li><b>4</b> tracks</li><li><b>36</b> slow languages</li><li><b>0</b> JIT, FFI or native code</li><li><b>18+</b> worldwide</li></ul>
+</div>
+<div class="stage" aria-hidden="true"><div class="tilt" id="tilt">
+<div class="ring"></div><div class="ring r2"></div>
+<div class="carCard"><span class="carLabel">Your car</span><strong id="heroMph">- mph</strong><small id="heroLap">Run a lap to set a speed</small>
+<div class="bar"><i id="heroBar"></i></div></div>
+<div class="chip c1">Ingest</div><div class="chip c2">Index</div><div class="chip c3">Join</div><div class="chip c4">Traverse</div>
+</div></div></section>
+
+<section id="lab" class="panel"><div class="secHead"><p class="eyebrow">The lab</p><h2>One change. One lap. One honest number.</h2>
+<p>Both shapes run here, on data generated from a fixed seed, so a rerun is comparable. The language picker changes the planning model and the rules reminder. It does not pretend your browser is running Tcl.</p></div>
+<div class="grid">
+<div class="controls card">
+<label>Track<select id="track"></select></label>
+<p id="trackInfo" class="note"></p>
+<label>Language<select id="lang"></select></label>
+<p id="langInfo" class="note"></p>
+<label>Input scale <output id="scaleOut"></output><input id="scale" type="range" min="1" max="10" value="4"></label>
+<fieldset><legend>Optimisations</legend><div id="opts"></div></fieldset>
+<label>Approach notes, checked against the bans<textarea id="notes" rows="3" placeholder="Example: hash the regions once, stream the output"></textarea></label>
+<p id="banWarn" class="warn" role="alert"></p>
+<button class="btn big" id="run">Run both shapes</button>
+<button class="btn ghost big" id="exportBtn">Copy lap report</button>
+</div>
+<div class="results">
+<div class="card scoreCard"><div class="gauge"><svg viewBox="0 0 120 70"><path class="arcBg" d="M10 62a52 52 0 0 1 100 0"/><path id="arc" class="arc" d="M10 62a52 52 0 0 1 100 0"/></svg>
+<strong id="mph">-</strong><span>model mph</span></div>
+<div class="scoreRows">
+<p>Track score <b id="scoreTotal">- / 100</b></p>
+<p>Time <span class="mini"><i id="sTime"></i></span><b id="sTimeV">-</b></p>
+<p>Memory <span class="mini"><i id="sMem"></i></span><b id="sMemV">-</b></p>
+<p>Code size <span class="mini"><i id="sSize"></i></span><b id="sSizeV">-</b></p>
+</div></div>
+<div class="card"><h3>Measured in this browser</h3><div id="times" class="times"><p class="note">No lap yet. The snail goes first, then your shape, on the same data.</p></div>
+<p id="verdict" class="verdict"></p></div>
+<div class="card"><h3>Lap history</h3><ol id="history" class="history"><li class="note">Laps you run stay here for the session, so you can see whether a change helped or just felt clever.</li></ol></div>
+</div></div></section>
+
+<section id="tracks" class="panel"><div class="secHead"><p class="eyebrow">Four tracks</p><h2>Where the time actually goes</h2></div>
+<div class="trackGrid" id="trackGrid"></div>
+<div class="card wide"><h3>Grand Chelem planner</h3><p class="note">Four tracks in four different languages earns a 10% speed bonus in the race. Plan the picks now, confirm against the real specs when they go public.</p>
+<div id="picks" class="picks"></div><p id="chelem" class="verdict"></p>
+<pre id="yaml" aria-label="Draft config snippet"></pre>
+<button class="btn ghost" id="copyYaml">Copy draft config</button></div></section>
+
+<section id="proof" class="panel"><div class="secHead"><p class="eyebrow">Proof of functionality</p><h2>What runs, what is modelled, what is not here</h2></div>
+<div class="proofGrid">
+<article class="card"><h3><svg viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></svg>Implemented and testable</h3><ul>
+<li>Four real naive versus optimised algorithm pairs, timed with performance.now on seeded synthetic data.</li>
+<li>Output agreement checks in tests.mjs, so a fast wrong answer fails.</li>
+<li>Ban checker for JIT, FFI, native modules and subprocess language in your notes.</li>
+<li>Lap history, score model, Grand Chelem planner and a copyable lap report.</li></ul></article>
+<article class="card"><h3><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v5l3 2"/></svg>Sample and modelled</h3><ul>
+<li>Data is synthetic and far smaller than race scale. Shapes transfer, seconds do not.</li>
+<li>The 0 to 100 score and mph are a planning model shaped like the public scoring, not official scoring.</li>
+<li>Language runtimes are reminders from public pages. Your browser runs JavaScript for both shapes.</li></ul></article>
+<article class="card"><h3><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>Not yet, on purpose</h3><ul>
+<li>No entry, no signup, no push to any race repo. This is prep before the window.</li>
+<li>No official track data. Specs and the repo template go public on 27 Jan 2027.</li>
+<li>No claim that a browser lap predicts the one dedicated race machine.</li></ul></article>
+</div></section>
+
+<section id="window" class="panel window"><div class="secHead"><p class="eyebrow">Race window</p><h2>Prep now. Race in the window.</h2></div>
+<ol class="timeline">
+<li><b>27 Jan 2027</b><span>Track specs, repo template and GitHub app go public. Read them before trusting any prep, including this.</span></li>
+<li><b>29 Jan, 15:00 UTC</b><span>Kickoff, then practice and qualifying. Teams of 1 to 4, 18+, worldwide, free to enter.</span></li>
+<li><b>30 Jan to 1 Feb</b><span>The 48 hour race. Every push is timed on one machine. A failed push cuts speed, so test before you push.</span></li>
+<li><b>1 Feb, 15:00 UTC</b><span>Chequered flag. $2,000 cash across podium, fastest lap, comeback, class and sector awards.</span></li></ol>
+<p class="note">Sources checked 23 Dec 2026: speeddemon.dev and Hackathon Raptors public pages. Confirm dates, eligibility and the config schema on the official site before entering. Nothing here registers you for anything.</p>
+</section></main>
+<footer>LapLab, a prep prototype. Built to be rebuilt and raced properly inside the window.</footer>
+<script type="module" src="app.js"></script><script src="audit-fix.js" defer></script></body></html>
