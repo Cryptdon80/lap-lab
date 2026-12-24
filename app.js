@@ -69,6 +69,13 @@ $("run").onclick=()=>{
     <p><span>Optimised shape, measured</span><b>${fast.ms.toFixed(1)} ms</b></p>
     <p><span>Modelled with ${optCount} of ${totalOpts} optimisations</span><b>${modelFastMs.toFixed(1)} ms</b></p>
     <p><span>Speedup on this data</span><b>${speedup.toFixed(2)}x</b></p><p class="note">${detail} ${agree}</p>`;
+  const maxMs=Math.max(naive.ms,modelFastMs);
+  $("sectorBars").innerHTML=
+    `<div class="rowBar"><span>Snail shape</span><div class="track"><div class="fill snail"></div></div><b>${naive.ms.toFixed(1)} ms</b></div>`+
+    `<div class="rowBar"><span>Your shape</span><div class="track"><div class="fill fast"></div></div><b>${modelFastMs.toFixed(1)} ms</b></div>`;
+  requestAnimationFrame(()=>{const f=$("sectorBars").querySelectorAll(".fill");
+    f[0].style.width=Math.max(4,naive.ms/maxMs*100)+"%";
+    f[1].style.width=Math.max(4,modelFastMs/maxMs*100)+"%";});
   $("verdict").textContent=L.verdict(speedup,optCount);
   $("mph").textContent=score.mph;$("heroMph").textContent=score.mph+" mph";
   $("heroLap").textContent=`${L.TRACKS[track].name} in ${$("lang").value}, ${speedup.toFixed(2)}x on synthetic data`;
@@ -80,9 +87,20 @@ $("run").onclick=()=>{
   const li=document.createElement("li");
   li.textContent=`${L.TRACKS[track].name} · ${$("lang").value} · ${optCount}/${totalOpts} optimisations · ${speedup.toFixed(2)}x · score ${score.total}`;
   const hist=$("history");if(hist.querySelector(".note"))hist.innerHTML="";hist.prepend(li);
+  try{const saved=JSON.parse(localStorage.getItem("laplab-laps")||"[]");
+    saved.unshift(li.textContent);localStorage.setItem("laplab-laps",JSON.stringify(saved.slice(0,12)));
+    const best=Math.max(score.total,+(localStorage.getItem("laplab-best")||0));
+    localStorage.setItem("laplab-best",best);
+    const bb=$("bestBadge");bb.hidden=false;bb.textContent="Best score on this device: "+best+" / 100";
+  }catch(e){}
   lastReport=`LapLab lap report (prep, synthetic data, browser timing)\nTrack: ${L.TRACKS[track].name}\nLanguage plan: ${$("lang").value} (${L.LANGS[$("lang").value].runtime})\nSnail: ${naive.ms.toFixed(1)} ms. Optimised measured: ${fast.ms.toFixed(1)} ms. Modelled: ${modelFastMs.toFixed(1)} ms. Speedup ${speedup.toFixed(2)}x.\nScore model: ${score.total}/100, ${score.mph} mph. Not official timing. Confirm specs on 27 Jan 2027.`;
 };
 $("exportBtn").onclick=async e=>{if(!lastReport){$("verdict").textContent="Run a lap first. There is nothing honest to copy yet.";return;}
   await navigator.clipboard.writeText(lastReport);e.target.textContent="Copied";setTimeout(()=>e.target.textContent="Copy lap report",1600);};
+try{const saved=JSON.parse(localStorage.getItem("laplab-laps")||"[]");
+  if(saved.length){$("history").innerHTML=saved.map(t=>`<li>${t.replace(/[<>&]/g,"")}</li>`).join("");}
+  const best=+(localStorage.getItem("laplab-best")||0);
+  if(best){const bb=$("bestBadge");bb.hidden=false;bb.textContent="Best score on this device: "+best+" / 100";}
+}catch(e){}
 sync();syncPicks();
 if(new URLSearchParams(location.search).has("lap")) $("run").click();

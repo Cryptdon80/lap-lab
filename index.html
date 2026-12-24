@@ -1,9 +1,14 @@
-<!doctype html><html lang="en" data-mechanism="vortex"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LapLab. Make slow languages fast, on evidence.</title>
 <meta name="description" content="A benchmark lab for slow language optimisation. Run the snail shape against your optimised shape on the same data, in your browser.">
-<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="mechanism.css">
-<link rel="stylesheet" href="audit-fix.css"></head><body>
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="audit-fix.css?v=motion3d1">
+<link rel="stylesheet" href="motion3d.css?v=motion3d1">
+<style>html{overflow-x:visible!important}body{overflow-x:clip!important}header{backdrop-filter:none!important}
+@media(max-width:900px){#menu{position:fixed!important;top:72px!important;right:12px!important;left:auto!important;width:min(92vw,380px)!important;height:50dvh!important;min-height:50dvh!important;border-radius:24px;z-index:60}}
+#menu:not(.open){visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style></head><body>
 <header><a class="brand" href="#top"><span class="mark"><svg viewBox="0 0 24 24"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 13l4.5-4.5"/><circle cx="12" cy="13" r="1.6"/></svg></span>LapLab</a>
 <button id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button></header>
 <nav id="menu" aria-hidden="true">
@@ -20,9 +25,10 @@
 </div>
 <div class="stage" aria-hidden="true"><div class="tilt" id="tilt">
 <div class="ring"></div><div class="ring r2"></div>
+<div class="orbitWrap"><div class="orbitArm"><div class="orbitCar"><svg viewBox="0 0 24 24"><path d="M4 16l1.6-5.2A2 2 0 0 1 7.5 9.4h9a2 2 0 0 1 1.9 1.4L20 16"/><path d="M3 16h18v3h-2.2"/><circle cx="7" cy="19" r="1.8"/><circle cx="17" cy="19" r="1.8"/><path d="M8.8 19h6.4"/></svg></div></div></div>
 <div class="carCard"><span class="carLabel">Your car</span><strong id="heroMph">- mph</strong><small id="heroLap">Run a lap to set a speed</small>
 <div class="bar"><i id="heroBar"></i></div></div>
-<div class="chip c1">Ingest</div><div class="chip c2">Index</div><div class="chip c3">Join</div><div class="chip c4">Traverse</div>
+<div class="chip c1"><svg viewBox="0 0 24 24"><path d="M12 3v11"/><path d="M7 10l5 5 5-5"/><path d="M4 20h16"/></svg>Ingest</div><div class="chip c2"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M15.5 15.5L20 20"/></svg>Index</div><div class="chip c3"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.5 8.5l7 7"/></svg>Join</div><div class="chip c4"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="M7.2 10.8l9.4-3.6M7.2 13.2l9.4 3.6"/></svg>Traverse</div>
 </div></div></section>
 
 <section id="lab" class="panel"><div class="secHead"><p class="eyebrow">The lab</p><h2>One change. One lap. One honest number.</h2>
@@ -50,8 +56,9 @@
 <p>Code size <span class="mini"><i id="sSize"></i></span><b id="sSizeV">-</b></p>
 </div></div>
 <div class="card"><h3>Measured in this browser</h3><div id="times" class="times"><p class="note">No lap yet. The snail goes first, then your shape, on the same data.</p></div>
+<div id="sectorBars" class="sectorBars" aria-live="polite"></div>
 <p id="verdict" class="verdict"></p></div>
-<div class="card"><h3>Lap history</h3><ol id="history" class="history"><li class="note">Laps you run stay here for the session, so you can see whether a change helped or just felt clever.</li></ol></div>
+<div class="card"><h3>Lap history</h3><span class="bestBadge" id="bestBadge" hidden></span><ol id="history" class="history"><li class="note">Laps you run stay here for the session, so you can see whether a change helped or just felt clever.</li></ol></div>
 </div></div></section>
 
 <section id="tracks" class="panel"><div class="secHead"><p class="eyebrow">Four tracks</p><h2>Where the time actually goes</h2></div>
@@ -87,4 +94,5 @@
 <p class="note">Sources checked 23 Dec 2026: speeddemon.dev and Hackathon Raptors public pages. Confirm dates, eligibility and the config schema on the official site before entering. Nothing here registers you for anything.</p>
 </section></main>
 <footer>LapLab, a prep prototype. Built to be rebuilt and raced properly inside the window.</footer>
-<script type="module" src="app.js"></script><script src="audit-fix.js" defer></script></body></html>
+<script type="module" src="app.js?v=motion3d1"></script><script src="audit-fix.js?v=restore1" defer></script><script src="menu-close-fix.js?v=motion3d1" defer></script><script src="motion3d.js?v=motion3d1" defer></script>
+</body></html>
